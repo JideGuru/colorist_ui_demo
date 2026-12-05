@@ -1,17 +1,29 @@
-# colorist_ui_demo
+# Colorist
 
-A new Flutter project.
+A Flutter app where you describe a color in plain language and Gemini sets it,
+based on the [Build a Gemini powered Flutter app](https://codelabs.developers.google.com/codelabs/flutter-gemini-colorist) codelab.
 
-## Getting Started
+## Branches
 
-This project is a starting point for a Flutter application.
+| Branch | Contents |
+| --- | --- |
+| `workshop/start` | Full UI and app state. The "LLM" just echoes your message back. |
+| `workshop/complete` | Finished app: Firebase AI Logic, Gemini chat, system prompt and the `set_color` tool. |
 
-A few resources to get you started if this is your first Flutter project:
+## Getting started
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+```bash
+flutter pub get
+flutter run
+```
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Workshop steps
+
+1. Run the starter and explore `lib/ui`, `lib/providers` and `lib/models`.
+2. Create a Firebase project, enable Firebase AI Logic, then run `flutterfire configure`.
+3. Add `firebase_core` and `firebase_ai`, and create Gemini providers in `lib/providers/gemini.dart`.
+4. Build `GeminiChatService` in `lib/services/gemini_chat_service.dart` and wire it into `main.dart`.
+5. Add a system prompt in `assets/system_prompt.md`.
+6. Declare and handle the `set_color` function in `lib/services/gemini_tools.dart`.
+7. Stream responses and track conversation state so the UI shows progress.
+8. Tell Gemini when the user picks a color from history.
