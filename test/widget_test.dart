@@ -1,20 +1,44 @@
 import 'package:colorist_ui_demo/main.dart';
-import 'package:flutter_markdown_plus/flutter_markdown_plus.dart';
+import 'package:colorist_ui_demo/models/models.dart';
+import 'package:colorist_ui_demo/providers/providers.dart';
+import 'package:colorist_ui_demo/services/gemini_tools.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:material_ui/material_ui.dart';
 
 void main() {
-  testWidgets('echoes a sent message', (tester) async {
+  testWidgets('shows setup error when Firebase is not configured', (
+    tester,
+  ) async {
     await tester.pumpWidget(const ProviderScope(child: MainApp()));
-
-    expect(find.text('Describe a color to get started'), findsOneWidget);
-
-    await tester.enterText(find.byType(TextField), 'sunset orange');
-    await tester.testTextInput.receiveAction(TextInputAction.send);
     await tester.pumpAndSettle();
 
-    expect(find.byType(MarkdownBody), findsNWidgets(2));
-    expect(find.text('No log entries yet'), findsNothing);
+    expect(find.text('Error initializing app'), findsOneWidget);
+  });
+
+  test('set_color updates the current color and history', () {
+    final container = ProviderContainer();
+    addTearDown(container.dispose);
+
+    final result = container.read(geminiToolsProvider).handleFunctionCall(
+      'set_color',
+      {'red': 1.0, 'green': 0.5, 'blue': 0.25},
+    );
+    final state = container.read(colorStateProvider);
+
+    expect(result['success'], isTrue);
+    expect(state.currentColor.hexCode, '#ff8040');
+    expect(state.colorHistory, [ColorData.white]);
+  });
+
+  test('unknown functions are reported as failures', () {
+    final container = ProviderContainer();
+    addTearDown(container.dispose);
+
+    final result = container
+        .read(geminiToolsProvider)
+        .handleFunctionCall('make_coffee', {});
+
+    expect(result['success'], isFalse);
+    expect(container.read(logStateProvider).last.type, LogEntryType.info);
   });
 }

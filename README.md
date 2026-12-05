@@ -12,6 +12,14 @@ based on the [Build a Gemini powered Flutter app](https://codelabs.developers.go
 
 ## Getting started
 
+Connect your own Firebase project (with Firebase AI Logic enabled) first:
+
+```bash
+flutterfire configure
+```
+
+Then run the app:
+
 ```bash
 flutter pub get
 flutter run
