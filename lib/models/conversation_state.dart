@@ -1,1 +1,0 @@
-enum ConversationState { idle, busy }
