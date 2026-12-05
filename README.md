@@ -13,6 +13,14 @@ The UI comes from the [`colorist_ui`](https://pub.dev/packages/colorist_ui) pack
 
 ## Getting started
 
+Connect your own Firebase project (with Firebase AI Logic enabled) first:
+
+```bash
+flutterfire configure
+```
+
+Then run the app:
+
 ```bash
 flutter pub get
 flutter run
